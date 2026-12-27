@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Majstor Kalkulator</title>
+
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="Majstor Kalkulator – praktični alati za majstore.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+
+<body>
+
+    <!-- ZAGLAVLJE -->
+    <header class="zaglavlje">
+
+        <div class="logo">
+            🔧
+        </div>
+
+        <h1>MAJSTOR KALKULATOR</h1>
+
+        <p>Alati koji olakšavaju svaki posao.</p>
+
+        <span class="verzija">VERZIJA 1.0</span>
+
+    </header>
+
+
+    <!-- GLAVNI DIO -->
+    <main>
+
+        <h2>Odaberi kalkulator</h2>
+
+        <div class="izbornik">
+
+            <button onclick="otvori('cijevi')">
+                🔩 Kalkulator cijevi
+            </button>
+
+            <button onclick="otvori('grijanje')">
+                🔥 Kalkulator grijanja
+            </button>
+
+            <button onclick="otvori('materijal')">
+                📦 Kalkulator materijala
+            </button>
+
+            <button onclick="otvori('troskovi')">
+                💶 Kalkulator troškova
+            </button>
+
+        </div>
+
+
+        <!-- REZULTATI KALKULATORA -->
+        <section id="rezultat">
+
+            <div class="dobrodoslica">
+
+                <h3>Dobro došao!</h3>
+
+                <p>
+                    Odaberi jedan od kalkulatora
+                    i brzo izračunaj što ti treba za posao.
+                </p>
+
+                <p>
+                    Jednostavno, brzo i besplatno.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PODNOŽJE -->
+    <footer>
+
+        <p>MAJSTOR KALKULATOR © 2026</p>
+
+        <small>Praktični alati za majstore</small>
+
+    </footer>
+
+
+    <!-- GLAVNI JAVASCRIPT -->
+    <script src="script.js"></script>
+
+
+    <!-- SERVICE WORKER -->
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register("./service-worker.js")
+
+                    .then(() => {
+                        console.log("Majstor Kalkulator je spreman!");
+                    })
+
+                    .catch(error => {
+                        console.log("Greška:", error);
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
